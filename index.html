@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04060f">
 <meta name="description" content="Christmas Tree v17.6 — 一棵会发光、会飘雪、会放烟火的圣诞树。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070d1e'/%3E%3Cpath d='M50 22 L72 66 H58 L76 86 H24 L42 66 H28 Z' fill='%233fd39a'/%3E%3Cpath d='M50 6 l2.5 8 8 2.5 -8 2.5 -2.5 8 -2.5 -8 -8 -2.5 8 -2.5z' fill='%23ffd98a'/%3E%3C/svg%3E">
 <title>Christmas Tree · v17.6</title>
 <style>
   :root{
@@ -43,6 +44,7 @@
     padding:4px 9px;border:1px solid rgba(169,200,255,.28);border-radius:999px;
     letter-spacing:.12em;color:#c9dcff;background:rgba(120,170,255,.06);
   }
+  .topbar .brand{text-align:right;padding-right:.22em;white-space:nowrap}
   .bottom{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.4vw,16px)}
   .title{
     font-family:Georgia,"Times New Roman",serif;
@@ -95,7 +97,7 @@
 <div class="hud">
   <div class="topbar">
     <span class="ver">v17.6</span>
-    <span>Christmas Tree</span>
+    <span class="brand">Christmas Tree</span>
   </div>
 
   <div class="bottom">
@@ -300,7 +302,7 @@
     var hue = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
     var spd = rand(70, 190) * (S / 240);
     // 中心闪光
-    flashes.push({ x: x, y: y, life: 1, r: rand(40, 90) * (S / 240) });
+    flashes.push({ x: x, y: y, life: 1, r: rand(26, 56) * (S / 240) });
     for (var i = 0; i < n; i++){
       var ang = (i / n) * Math.PI * 2 + rand(-0.06, 0.06);
       var v = spd * rand(0.55, 1.35);
@@ -681,8 +683,8 @@
     frame(now);
   });
   setTimeout(function(){
-    spawnFirework(CX, H * 0.30, 100);
-  }, 900);
+    spawnFirework(CX, H * 0.26, 100);
+  }, 1600);
 })();
 </script>
 </body>
